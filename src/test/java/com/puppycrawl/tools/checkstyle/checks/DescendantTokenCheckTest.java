@@ -402,6 +402,13 @@ public class DescendantTokenCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies that the check resets its descendant token counts in {@code beginTree}.
+     * A verify method is not used, as an input file cannot show counts left over from
+     * a previous tree, so the {@code counts} field is checked through reflection.
+     *
+     * @throws Exception if the input file cannot be parsed
+     */
     @Test
     public void testClearState() throws Exception {
         final DescendantTokenCheck check = new DescendantTokenCheck();
